@@ -33,8 +33,10 @@ def parse(html, today=None):
     rows_out = []
 
     # 1) Today's table: rows like ["Gold 999", "<AM>", "<PM>"]
-    #    IBJA does not publish on weekends, so skip today's table then.
-    if today.weekday() < 5:
+    #    IBJA does not publish on weekends; on Sat/Sun the table still shows Friday's rates.
+    if today.weekday() >= 5:
+        today = today - timedelta(days=today.weekday() - 4)
+    if True:
         for tr in soup.find_all("tr"):
             cells = cell_texts(tr)
             if len(cells) < 2:
