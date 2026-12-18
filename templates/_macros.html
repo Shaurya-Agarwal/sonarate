@@ -1,0 +1,40 @@
+{% macro card(c, big=false) %}
+<div class="card{% if big %} card-big{% endif %}">
+  <div class="card-name">{{ c.name }}</div>
+  <div class="card-price">₹{{ c.price | inr }}<span class="unit"> / {{ c.unit }}</span></div>
+  {% if c.change is not none %}
+    {% if c.change > 0 %}
+      <div class="chg up">▲ ₹{{ c.change | inr }} ({{ "%.2f" | format(c.pct) }}%)</div>
+    {% elif c.change < 0 %}
+      <div class="chg down">▼ ₹{{ (-c.change) | inr }} ({{ "%.2f" | format(-c.pct) }}%)</div>
+    {% else %}
+      <div class="chg">No change</div>
+    {% endif %}
+  {% endif %}
+  <div class="card-gst">₹{{ c.with_gst | inr }} with GST</div>
+</div>
+{% endmacro %}
+
+{% macro weight_table(title, rows) %}
+<h3>{{ title }}</h3>
+<table class="tbl">
+  <thead><tr><th>Weight</th><th>Price</th><th>With GST</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.label }}</td><td>₹{{ r.price | inr }}</td><td>₹{{ r.with_gst | inr }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro city_picker(cities, current=None) %}
+<label class="picker">
+  <span>City</span>
+  <select onchange="if(this.value) location.href=this.value">
+    <option value="/">All India</option>
+    {% for slug, name, state in cities %}
+      <option value="/gold-rate-today/{{ slug }}/" {% if current and current.slug == slug %}selected{% endif %}>{{ name }}</option>
+    {% endfor %}
+  </select>
+</label>
+{% endmacro %}

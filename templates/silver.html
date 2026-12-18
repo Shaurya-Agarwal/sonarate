@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, weight_table %}
+{% block title %}Silver Rate Today ({{ latest_nice }}) - Price per kg & gram | {{ site.SITE_NAME }}{% endblock %}
+{% block description %}Silver rate today: ₹{{ cards.silver_999.price | inr }} per kg ({{ latest_nice }}). Price per gram, 10 g and 100 g, with and without GST.{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Silver rate today</h1>
+  <p class="updated">{{ latest_nice }} · {{ "Evening" if session == "PM" else "Morning" }} rate</p>
+</div>
+<div class="cards one">{{ card(cards.silver_999, big=true) }}</div>
+<section>
+  <h2>Silver, last 30 days</h2>
+  {{ silver_chart | safe }}
+</section>
+<section>{{ weight_table("Silver (999) by weight", silver_table) }}</section>
+{% endblock %}

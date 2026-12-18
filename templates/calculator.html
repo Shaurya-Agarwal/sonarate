@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Gold Price Calculator with Making Charges & GST | {{ site.SITE_NAME }}{% endblock %}
+{% block description %}Find the final price of gold jewellery using today's rate, weight, purity, making charges and GST.{% endblock %}
+{% block content %}
+<div class="hero"><h1>Jewellery price calculator</h1>
+<p class="updated">Uses today's rate ({{ latest_nice }})</p></div>
+<form class="calc" oninput="calc()">
+  <label>Metal
+    <select id="metal">
+      <option value="gold_916">22K Gold</option>
+      <option value="gold_999">24K Gold</option>
+      <option value="gold_750">18K Gold</option>
+      <option value="silver_999">Silver</option>
+    </select>
+  </label>
+  <label>Weight (grams)<input id="weight" type="number" inputmode="decimal" value="10" min="0" step="0.01"></label>
+  <label>Making charges (%)<input id="making" type="number" inputmode="decimal" value="12" min="0" step="0.5"></label>
+</form>
+<div class="result">
+  <div class="row"><span>Metal value</span><b id="r-metal">-</b></div>
+  <div class="row"><span>Making charges</span><b id="r-making">-</b></div>
+  <div class="row"><span>GST ({{ gst_pct }}%)</span><b id="r-gst">-</b></div>
+  <div class="row total"><span>Total</span><b id="r-total">-</b></div>
+</div>
+<p class="note">GST is charged on metal value plus making charges. Shops may round differently.</p>
+<script>
+const RATES = {{ rates_json | safe }};
+const GST = {{ site.GST_RATE }};
+const fmt = n => "₹" + Math.round(n).toLocaleString("en-IN");
+function calc() {
+  const rate = RATES[document.getElementById("metal").value] || 0;
+  const w = parseFloat(document.getElementById("weight").value) || 0;
+  const mk = parseFloat(document.getElementById("making").value) || 0;
+  const metal = rate * w, making = metal * mk / 100, gst = (metal + making) * GST;
+  document.getElementById("r-metal").textContent = fmt(metal);
+  document.getElementById("r-making").textContent = fmt(making);
+  document.getElementById("r-gst").textContent = fmt(gst);
+  document.getElementById("r-total").textContent = fmt(metal + making + gst);
+}
+calc();
+</script>
+{% endblock %}

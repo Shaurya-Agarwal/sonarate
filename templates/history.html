@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Gold & Silver Rate History - Last 90 Days | {{ site.SITE_NAME }}{% endblock %}
+{% block description %}Daily closing gold (24K, 22K, 18K) and silver rates in India for the last 90 market days.{% endblock %}
+{% block content %}
+<div class="hero"><h1>Gold and silver rate history</h1>
+<p class="updated">Daily closing rate. Gold per 10 g, silver per kg, excluding GST.</p></div>
+<div class="scroll">
+<table class="tbl hist">
+  <thead><tr><th>Date</th><th>24K</th><th>22K</th><th>18K</th><th>Silver</th></tr></thead>
+  <tbody>
+  {% for r in history %}
+    <tr><td>{{ r.nice }}</td><td>₹{{ r.gold_999 | inr }}</td><td>₹{{ r.gold_916 | inr }}</td>
+        <td>₹{{ r.gold_750 | inr }}</td><td>₹{{ r.silver_999 | inr }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

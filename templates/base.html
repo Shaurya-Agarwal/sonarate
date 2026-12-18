@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.SITE_NAME }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.TAGLINE }}{% endblock %}">
+<link rel="canonical" href="{{ site.BASE_URL }}/{{ path }}{% if path %}/{% endif %}">
+<link rel="stylesheet" href="/static/style.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="/" class="logo"><span class="dot"></span>{{ site.SITE_NAME }}</a>
+    <nav>
+      <a href="/">Gold</a>
+      <a href="/silver-rate-today/">Silver</a>
+      <a href="/gold-calculator/">Calculator</a>
+      <a href="/gold-rate-history/">History</a>
+    </nav>
+  </div>
+</header>
+{% if is_demo %}
+<div class="demo-banner">Sample data for preview only. These are not real prices.</div>
+{% endif %}
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap foot">
+  <p>Rates are the IBJA benchmark, excluding {{ gst_pct }}% GST and making charges. Your jeweller's price may differ.
+  For information only, not investment advice.</p>
+  <p><a href="/about/">About</a> · <a href="/disclaimer/">Disclaimer</a> ·
+     <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></p>
+</footer>
+</body>
+</html>

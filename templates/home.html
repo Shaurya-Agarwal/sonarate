@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, weight_table, city_picker %}
+{% set place = city.name if city else "India" %}
+{% block title %}Gold Rate Today in {{ place }} ({{ latest_nice }}) - 22K & 24K | {{ site.SITE_NAME }}{% endblock %}
+{% block description %}Today's gold rate in {{ place }}: 24K ₹{{ cards.gold_999.price | inr }} and 22K ₹{{ cards.gold_916.price | inr }} per 10 grams ({{ latest_nice }}). Silver ₹{{ cards.silver_999.price | inr }} per kg.{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"What is the 22 carat gold rate today in {{ place }}?",
+  "acceptedAnswer":{"@type":"Answer","text":"₹{{ cards.gold_916.price | inr }} per 10 grams on {{ latest_nice }}, excluding GST and making charges."}},
+ {"@type":"Question","name":"What is the 24 carat gold rate today in {{ place }}?",
+  "acceptedAnswer":{"@type":"Answer","text":"₹{{ cards.gold_999.price | inr }} per 10 grams on {{ latest_nice }}, excluding GST and making charges."}}
+]}
+</script>
+{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Gold rate today in {{ place }}</h1>
+  <p class="updated">{{ latest_nice }} · {{ "Evening" if session == "PM" else "Morning" }} rate</p>
+  {{ city_picker(cities, city) }}
+</div>
+
+<div class="cards">
+  {{ card(cards.gold_916, big=true) }}
+  {{ card(cards.gold_999, big=true) }}
+  {{ card(cards.gold_750) }}
+  {{ card(cards.silver_999) }}
+</div>
+
+<section>
+  <h2>24K gold, last 30 days</h2>
+  {{ gold_chart | safe }}
+</section>
+
+<section>
+  <h2>Gold price by weight in {{ place }}</h2>
+  {% if gold_tables.gold_916 %}{{ weight_table("22 carat (916)", gold_tables.gold_916) }}{% endif %}
+  {% if gold_tables.gold_999 %}{{ weight_table("24 carat (999)", gold_tables.gold_999) }}{% endif %}
+  {% if gold_tables.gold_750 %}{{ weight_table("18 carat (750)", gold_tables.gold_750) }}{% endif %}
+  <p><a class="btn" href="/gold-calculator/">Calculate with making charges →</a></p>
+</section>
+
+<section class="faq">
+  <h2>Common questions</h2>
+  <details open>
+    <summary>Why is my jeweller's price higher?</summary>
+    <p>These are benchmark rates for pure metal. Shops add {{ gst_pct }}% GST, making charges (usually 8% to 25% of the gold value) and sometimes a small local premium.</p>
+  </details>
+  <details>
+    <summary>What is the difference between 22K and 24K?</summary>
+    <p>24K (999) is 99.9% pure gold, used for coins and bars. 22K (916) is 91.6% gold mixed with other metals to make it harder, which is why most jewellery is 22K.</p>
+  </details>
+  <details>
+    <summary>When are rates updated?</summary>
+    <p>Twice on every market day (Monday to Friday), in the morning and evening. There are no new rates on weekends and market holidays.</p>
+  </details>
+</section>
+
+<section>
+  <h2>Gold rate in other cities</h2>
+  <div class="city-grid">
+  {% for slug, name, state in cities %}
+    <a href="/gold-rate-today/{{ slug }}/">{{ name }}</a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}
